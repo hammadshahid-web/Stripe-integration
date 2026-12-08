@@ -1,0 +1,36 @@
+import type { LucideIcon } from "lucide-react";
+
+export type PlanId = "basic" | "pro" | "bundle";
+
+export interface Plan {
+  id: PlanId;
+  name: string;
+  description: string;
+  price: number;
+  features: string[];
+  cta: string;
+  highlighted: boolean;
+}
+
+export interface Feature {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  avatarInitials: string;
+}
+
+export interface CheckoutResponse {
+  url: string;
+}

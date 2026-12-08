@@ -1,0 +1,17 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Toaster } from "@/components/ui/sonner";
+import { QueryProvider } from "@/providers/query-provider";
+import { ThemeProvider } from "@/providers/theme-provider";
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <QueryProvider>
+        {children}
+        <Toaster />
+      </QueryProvider>
+    </ThemeProvider>
+  );
+}

@@ -1,0 +1,52 @@
+import { env } from "@/lib/env";
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+export async function apiClient<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const url = new URL(path.replace(/^\//, ""), `${env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/`);
+  const headers = new Headers(options.headers);
+  if (options.body !== undefined && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+  headers.set("Accept", "application/json");
+
+  let response: Response;
+  try {
+    response = await fetch(url, { ...options, headers });
+  } catch {
+    throw new ApiError("Unable to reach the API. Check your connection and try again.", 0);
+  }
+
+  const rawBody = await response.text();
+  let body: unknown;
+  if (rawBody) {
+    try {
+      body = JSON.parse(rawBody) as unknown;
+    } catch {
+      body = rawBody;
+    }
+  }
+
+  if (!response.ok) {
+    const bodyMessage = typeof body === "object" && body !== null && "message" in body
+      ? (body as { message?: unknown }).message
+      : undefined;
+    const message = typeof bodyMessage === "string"
+      ? bodyMessage
+      : `Request failed with status ${response.status}.`;
+    throw new ApiError(message, response.status);
+  }
+
+  if (body === undefined) {
+    throw new ApiError("The API returned an empty response.", response.status);
+  }
+  return body as T;
+}
