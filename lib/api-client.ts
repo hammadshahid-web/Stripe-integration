@@ -10,17 +10,29 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiClient<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const url = new URL(path.replace(/^\//, ""), `${env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/`);
-  const headers = new Headers(options.headers);
-  if (options.body !== undefined && !headers.has("Content-Type")) {
+type ApiClientOptions = RequestInit & { token?: string | null };
+
+export async function apiClient<T>(
+  path: string,
+  options: ApiClientOptions = {},
+): Promise<T> {
+  const { token, ...init } = options;
+  const url = new URL(
+    path.replace(/^\//, ""),
+    `${env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/`,
+  );
+  const headers = new Headers(init.headers);
+  if (init.body !== undefined && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
   headers.set("Accept", "application/json");
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
 
   let response: Response;
   try {
-    response = await fetch(url, { ...options, headers });
+    response = await fetch(url, { ...init, headers });
   } catch {
     throw new ApiError("Unable to reach the API. Check your connection and try again.", 0);
   }
@@ -36,12 +48,14 @@ export async function apiClient<T>(path: string, options: RequestInit = {}): Pro
   }
 
   if (!response.ok) {
-    const bodyMessage = typeof body === "object" && body !== null && "message" in body
-      ? (body as { message?: unknown }).message
-      : undefined;
-    const message = typeof bodyMessage === "string"
-      ? bodyMessage
-      : `Request failed with status ${response.status}.`;
+    const bodyMessage =
+      typeof body === "object" && body !== null && "message" in body
+        ? (body as { message?: unknown }).message
+        : undefined;
+    const message =
+      typeof bodyMessage === "string"
+        ? bodyMessage
+        : `Request failed with status ${response.status}.`;
     throw new ApiError(message, response.status);
   }
 
