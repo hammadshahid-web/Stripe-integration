@@ -18,6 +18,26 @@ export const siteConfig = {
     { label: "FAQ", href: "#faq" },
   ] satisfies SiteLink[],
   navCta: { label: "Get LaunchKit", href: "#pricing" },
+  authNav: {
+    signIn: { label: "Sign in", href: "/sign-in" },
+    signUp: { label: "Get started", href: "/sign-up" },
+    dashboard: { label: "Dashboard", href: "/dashboard" },
+    userMenuLabel: "Open user menu",
+  },
+  dashboard: {
+    title: "Dashboard",
+    description: "Your account details from the LaunchKit backend.",
+    accountTitle: "Account",
+    accountDescriptionPrefix: "Signed in as",
+    nameLabel: "Name",
+    emailLabel: "Email",
+    roleLabel: "Role",
+    nameFallback: "Not set",
+    errorTitle: "Unable to load your account",
+    errorDescription: "Please refresh or sign in again if your session expired.",
+    sessionExpiredToast: "Your session expired. Please sign in again.",
+    notSignedInError: "You are not signed in.",
+  },
   footerGroups: [
     {
       title: "Explore",

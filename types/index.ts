@@ -34,3 +34,12 @@ export interface Testimonial {
 export interface CheckoutResponse {
   url: string;
 }
+
+export type UserRole = "BUYER" | "SELLER" | "ADMIN";
+
+export interface CurrentUser {
+  id: string;
+  email: string;
+  name: string | null;
+  role: UserRole;
+}
