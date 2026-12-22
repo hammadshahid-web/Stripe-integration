@@ -44,11 +44,12 @@ Other `.env.local` entries are `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL`, `N
 - Public routes include `/`, `/success`, `/cancel`, `/sign-in`, `/sign-up`, `/sitemap.xml`, and `/robots.txt`. Existing public Stripe checkout/webhook/session routes remain independently public in NestJS.
 - `/sign-in` and `/sign-up`, `/dashboard`, and `/dashboard`'s account card use Clerk components. Signed-out navbars show **Sign in** / **Get started**; signed-in navbars show Clerk's `UserButton` and **Dashboard**. Mobile and desktop labels come from `content/site.ts`.
 - `/dashboard` uses `GET /users/me` and shows name, email, role, loading skeletons, and a friendly recoverable error. Role values are `BUYER`, `SELLER`, or `ADMIN`.
+- `/dashboard/seller` lets a BUYER create a seller profile, then shows Stripe onboarding status and capability checks for SELLERs and ADMINs. Stripe-hosted onboarding return/refresh routes sync status, poll briefly, or request a replacement one-time link.
 - `components/shared/role-gate.tsx` renders children only when backend-reported role matches `allow`. It never grants backend authority.
 
 ### Roles
 
-Our backend database is the source of truth. `ADMIN_EMAILS` contains comma-separated verified emails that receive `ADMIN` on first provisioning. Existing users are not retroactively promoted; webhook sync never changes roles. An `ADMIN` can call `PATCH /users/:id/role` with `{ "role": "SELLER" }`, `{ "role": "ADMIN" }`, or `{ "role": "BUYER" }`, but cannot remove their own admin role. 
+Our backend database is the source of truth. `ADMIN_EMAILS` contains comma-separated verified emails that receive `ADMIN` on first provisioning. Existing users are not retroactively promoted; webhook sync never changes roles. An `ADMIN` can call `PATCH /users/:id/role` with `{ "role": "SELLER" }`, `{ "role": "ADMIN" }`, or `{ "role": "BUYER" }`, but cannot remove their own admin role.
 
 During development, promote a user through Prisma Studio (`cd backend && npm run db:studio`) or with SQL:
 
@@ -62,6 +63,12 @@ Alternatively, sign in as an existing admin and call `PATCH /users/:id/role`. Re
 ### Authenticated API calls
 
 `lib/api-client.ts` accepts `token`, attaches `Authorization: Bearer <token>`, preserves guest checkout when no token is provided, returns friendly `ApiError`s, and accepts JSON only when a response exists. `hooks/use-api.ts` obtains Clerk tokens with `useAuth().getToken()`. `services/users.service.ts` exposes `getMe()`, and `hooks/use-me.ts` uses TanStack Query with `meQueryKeys`, `enabled` only while signed in, `staleTime`, 401 query clearing plus one friendly toast, and no 401 retry loop.
+
+### Seller onboarding
+
+Seller workflows use `services/sellers.service.ts` and TanStack Query hooks in `hooks/use-seller.ts`. Buyers see **Sell on LaunchKit**; SELLERs see **Seller dashboard**; ADMINs see both the regular dashboard and seller dashboard. The seller profile and capability status come from the backend database after Stripe has been queried. Stripe collects identity and bank details on its hosted onboarding page. `RoleGate` is for display only; the backend verifies Clerk tokens and enforces all seller permissions.
+
+Use Stripe test keys and the separate thin Connect webhook signing secret documented in `backend/README.md`. Before creating the connected account, the seller enters their two-letter country code so Stripe can apply the right account requirements and capabilities. Confirm the country is supported for your platform in Stripe Connect settings. Once the seller returns from hosted onboarding, the return page syncs against Stripe, retries briefly while the account is pending, and stops after a few attempts. The refresh URL requests one replacement onboarding link after the previous single-use link expires.
 
 ## Learn More
 
@@ -77,3 +84,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+# Product management
+
+Seller product management lives under `/dashboard/products`, with status filters, pagination, a create-draft action, readiness checks, and upload progress/retry/cancel controls. Product file uploads use a short-lived presigned POST returned by the backend, then the browser uploads directly to the private S3-compatible bucket (local SeaweedFS or AWS S3) and asks the API to verify the object. Configure bucket CORS to allow POST from `http://localhost:3000` during local development (and your deployed `FRONTEND_URL` in production), including `content-type`. Cloudflare R2 needs a presigned-PUT adapter because its current API does not support this POST flow. Files are private; signed downloads and the public storefront are a later task. Admin review is under `/dashboard/admin/products`; admins can view a product detail dialog and approve, reject, or unpublish with a required reason for rejection/unpublishing.
+
+Run the frontend checks with `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. Product form conversion and currency formatting are covered by the Vitest money-helper unit tests. Product status, price, file metadata and seller capability are validated by the backend before submission; the browser readiness checklist is only a guide.

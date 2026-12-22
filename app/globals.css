@@ -104,7 +104,11 @@
 }
 
 @utility bg-radial-glow {
-  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in oklch, var(--primary) 18%, transparent), transparent 62%);
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in oklch, var(--primary) 18%, transparent),
+    transparent 62%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,6 +9,14 @@ function subscribe() {
 }
 
 export function CopyrightYear() {
-  const year = useSyncExternalStore(subscribe, () => new Date().getFullYear(), () => null);
-  return <Small>© {year ?? ""} {siteConfig.name}. {siteConfig.copyright}</Small>;
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => null,
+  );
+  return (
+    <Small>
+      © {year ?? ""} {siteConfig.name}. {siteConfig.copyright}
+    </Small>
+  );
 }

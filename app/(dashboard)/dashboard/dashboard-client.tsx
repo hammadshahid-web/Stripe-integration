@@ -1,10 +1,13 @@
 "use client";
 
 import { Container } from "@/components/shared/container";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ROUTES } from "@/config/routes";
 import { siteConfig } from "@/content/site";
 import { useMe } from "@/hooks/use-me";
+import Link from "next/link";
 
 function DashboardSkeleton() {
   return (
@@ -77,6 +80,17 @@ export function DashboardClient() {
               </div>
             </CardContent>
           </Card>
+        ) : null}
+
+        {user?.role === "SELLER" ? (
+          <Button nativeButton={false} render={<Link href={ROUTES.products} />}>
+            Manage products
+          </Button>
+        ) : null}
+        {user?.role === "ADMIN" ? (
+          <Button nativeButton={false} render={<Link href={ROUTES.adminProducts} />}>
+            Review products
+          </Button>
         ) : null}
       </Container>
     </main>

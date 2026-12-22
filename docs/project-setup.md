@@ -1,12 +1,14 @@
 You are a senior frontend engineer. Set up the foundation of a production-grade landing page project. Do ONLY the setup in this task. Do NOT build the landing page sections yet.
 
 ## Context
+
 - Monorepo root: `demo-stripe/` with `backend/` (NestJS, do NOT touch it) and `frontend/` (Next.js App Router, TypeScript, Tailwind CSS, ESLint, no `src/` directory, import alias `@/*`).
 - Work ONLY inside `frontend/`. Use `npm` as the package manager.
 - The product is a digital product landing page (a Next.js starter kit called "LaunchKit") with Stripe Checkout payments added later. The backend will expose `POST /stripe/checkout` which accepts `{ planId }` and returns `{ url }`.
 - First check the installed versions of Next.js, React and Tailwind, and follow their CURRENT conventions (for example Tailwind v4 CSS-first config vs v3). Do not assume old APIs.
 
 ## 1. Install dependencies
+
 - shadcn/ui: initialize with `npx shadcn@latest init` (style: New York or default, base color: neutral, CSS variables: yes). Then add these components: button, card, badge, accordion, separator, sheet, navigation-menu, skeleton, sonner (toast), tooltip.
 - `lucide-react` for icons.
 - `@tanstack/react-query` (v5) and `@tanstack/react-query-devtools` (dev only).
@@ -16,6 +18,7 @@ You are a senior frontend engineer. Set up the foundation of a production-grade 
 - Do not install anything else unless clearly necessary, and explain any extra package in your final summary.
 
 ## 2. Folder structure
+
 Create exactly this structure (add `.gitkeep` to empty folders):
 
 ```
@@ -63,6 +66,7 @@ frontend/
 ```
 
 ## 3. Implementation requirements
+
 - `lib/env.ts`: validate `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` with zod. Fail with a clear message if missing. Create `.env.example` with both variables and make sure `.env*` stays git-ignored (but `.env.example` is committed). Create `.env.local` with `NEXT_PUBLIC_API_URL=http://localhost:3001` and `NEXT_PUBLIC_SITE_URL=http://localhost:3000`.
 - `lib/api-client.ts`: generic `apiClient<T>(path, options)` using fetch, JSON handling, a custom `ApiError` class with status and message, and a base URL from `env.ts`.
 - `lib/query-client.ts`: factory function returning a QueryClient (staleTime 60s, retry 1, refetchOnWindowFocus false; mutations do not retry).
@@ -79,18 +83,22 @@ frontend/
 - `components/layout/theme-toggle.tsx`: a ghost icon button using lucide `Sun` and `Moon`, mounted-safe to avoid hydration mismatch.
 
 ## 4. Design tokens (dark, clean, minimal, modern)
+
 In `globals.css` customize the shadcn CSS variables:
+
 - Dark mode is the primary design: near-black background (not pure black), subtle card surfaces, hairline borders with low-contrast, high-contrast foreground text, one accent color (indigo/violet family) used sparingly.
 - Light mode must also look good and consistent (clean white, same accent).
 - Define a calm, consistent radius, and add a subtle utility for gradient text and a soft radial glow background that can be reused.
 - Use `next/font` (Geist Sans/Mono or Inter) in the root layout, with `font-sans` as default and `antialiased`.
 
 ## 5. Root layout and metadata
+
 - `app/layout.tsx`: `<html lang="en" suppressHydrationWarning>`, fonts, `<Providers>`, and default `metadata` read from `content/site.ts` (title template, description, Open Graph basics, `metadataBase` from env).
 - `(marketing)/layout.tsx`: renders a simple placeholder Navbar and Footer (real design comes later), plus a skip-to-content link for accessibility.
 - `not-found.tsx` and `error.tsx`: minimal, styled, using the typography components and a Button to go home.
 
 ## 6. Quality gates
+
 - TypeScript strict, no `any`.
 - Absolute imports with `@/`.
 - Server Components by default; add `"use client"` only where hooks, state or browser APIs are required.
@@ -100,7 +108,9 @@ In `globals.css` customize the shadcn CSS variables:
 - Replace the default `app/(marketing)/page.tsx` with a tiny placeholder that renders `H1` "LaunchKit" and `Muted` "Setup complete" to prove everything is wired.
 
 ## 7. Final output
+
 When done, give me:
+
 1. A tree of the final `frontend/` structure.
 2. The list of installed packages with versions.
 3. Any decisions you made or deviations from this spec, and why.

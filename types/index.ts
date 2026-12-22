@@ -43,3 +43,15 @@ export interface CurrentUser {
   name: string | null;
   role: UserRole;
 }
+
+export type SellerOnboardingStatus = "NOT_STARTED" | "PENDING" | "COMPLETE" | "RESTRICTED";
+
+export interface SellerProfile {
+  displayName: string;
+  country: string | null;
+  onboardingStatus: SellerOnboardingStatus;
+  chargesEnabled: boolean;
+  payoutsEnabled: boolean;
+  requirementsDue: boolean;
+  lastSyncedAt: string | null;
+}

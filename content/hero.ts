@@ -22,7 +22,8 @@ export interface HeroContent {
 export const heroContent: HeroContent = {
   eyebrow: "The SaaS starter kit built to ship",
   title: "Your next big idea, already in motion.",
-  description: "Skip the setup spiral. LaunchKit gives you a production-ready Next.js and NestJS foundation with auth, Stripe billing, and a dashboard that is ready for your product.",
+  description:
+    "Skip the setup spiral. LaunchKit gives you a production-ready Next.js and NestJS foundation with auth, Stripe billing, and a dashboard that is ready for your product.",
   primaryCtaLabel: "Choose your plan",
   primaryCtaHref: "#pricing",
   secondaryCtaLabel: "Explore the toolkit",
@@ -36,6 +37,12 @@ export const heroContent: HeroContent = {
     metricLabel: "Sample monthly revenue",
     metricValue: "$12,840",
     accessibilityDescription: "A preview of the LaunchKit dashboard and code workspace.",
-    codeLines: ["import { Dashboard } from '@/components'", "", "export default function Page() {", "  return <Dashboard />", "}"],
+    codeLines: [
+      "import { Dashboard } from '@/components'",
+      "",
+      "export default function Page() {",
+      "  return <Dashboard />",
+      "}",
+    ],
   },
 };
