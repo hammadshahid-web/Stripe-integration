@@ -23,6 +23,7 @@ export const siteConfig = {
     signUp: { label: "Get started", href: "/sign-up" },
     dashboard: { label: "Dashboard", href: "/dashboard" },
     userMenuLabel: "Open user menu",
+    seller: { label: "Seller dashboard", href: "/dashboard/seller" },
   },
   dashboard: {
     title: "Dashboard",
@@ -65,8 +66,10 @@ export const siteConfig = {
   copyright: "All rights reserved.",
   seo: {
     title: "LaunchKit - The SaaS starter kit built to ship",
-    description: "Launch a production-ready SaaS with Next.js, NestJS, authentication, Stripe billing, a polished dashboard, and deployment configs.",
+    description:
+      "Launch a production-ready SaaS with Next.js, NestJS, authentication, Stripe billing, a polished dashboard, and deployment configs.",
     openGraphTitle: "LaunchKit - Ship your next SaaS",
-    openGraphDescription: "A production-ready Next.js and NestJS starter kit with auth, billing, dashboard UI, and deployment configs.",
+    openGraphDescription:
+      "A production-ready Next.js and NestJS starter kit with auth, billing, dashboard UI, and deployment configs.",
   },
 } as const;

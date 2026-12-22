@@ -16,8 +16,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { siteConfig } from "@/content/site";
+import { sellerCopy } from "@/content/seller";
+import { useSellerNavRole } from "@/hooks/use-seller";
 
 export function MobileNav() {
+  const role = useSellerNavRole();
   return (
     <Sheet>
       <SheetTrigger
@@ -86,18 +89,44 @@ export function MobileNav() {
                 </div>
               </Show>
               <Show when="signed-in">
-                <div className="flex items-center justify-between gap-3">
-                  <SheetClose
-                    render={
-                      <Link
-                        className={cn(buttonVariants({ variant: "outline" }), "flex-1")}
-                        href={siteConfig.authNav.dashboard.href}
-                      />
-                    }
-                  >
-                    {siteConfig.authNav.dashboard.label}
-                  </SheetClose>
-                  <UserButton />
+                <div className="flex flex-col gap-2">
+                  {role === "BUYER" ? (
+                    <SheetClose
+                      render={
+                        <Link
+                          className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+                          href={siteConfig.authNav.seller.href}
+                        />
+                      }
+                    >
+                      {sellerCopy.navigation.becomeSeller}
+                    </SheetClose>
+                  ) : null}
+                  {role === "SELLER" || role === "ADMIN" ? (
+                    <SheetClose
+                      render={
+                        <Link
+                          className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+                          href={siteConfig.authNav.seller.href}
+                        />
+                      }
+                    >
+                      {sellerCopy.navigation.sellerDashboard}
+                    </SheetClose>
+                  ) : null}
+                  <div className="flex items-center justify-between gap-3">
+                    <SheetClose
+                      render={
+                        <Link
+                          className={cn(buttonVariants({ variant: "outline" }), "flex-1")}
+                          href={siteConfig.authNav.dashboard.href}
+                        />
+                      }
+                    >
+                      {siteConfig.authNav.dashboard.label}
+                    </SheetClose>
+                    <UserButton />
+                  </div>
                 </div>
               </Show>
             </ClerkLoaded>

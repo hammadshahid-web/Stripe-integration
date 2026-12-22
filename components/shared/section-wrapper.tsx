@@ -7,7 +7,12 @@ interface SectionWrapperProps extends HTMLAttributes<HTMLElement> {
   containerClassName?: string;
 }
 
-export function SectionWrapper({ className, containerClassName, children, ...props }: SectionWrapperProps) {
+export function SectionWrapper({
+  className,
+  containerClassName,
+  children,
+  ...props
+}: SectionWrapperProps) {
   return (
     <section className={cn("py-20 md:py-28", className)} {...props}>
       <Container className={containerClassName}>{children}</Container>

@@ -8,10 +8,24 @@ import { siteConfig } from "@/content/site";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(() => () => undefined, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
-    return <Button type="button" variant="ghost" size="icon" aria-label={siteConfig.accessibility.toggleTheme} disabled><Sun aria-hidden="true" /></Button>;
+    return (
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label={siteConfig.accessibility.toggleTheme}
+        disabled
+      >
+        <Sun aria-hidden="true" />
+      </Button>
+    );
   }
 
   const isDark = theme === "dark";

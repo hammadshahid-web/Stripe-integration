@@ -10,7 +10,8 @@ export const checkoutCopy = {
   errorToast: "Something went wrong. Please try again.",
   success: {
     title: "Payment successful",
-    description: "Your LaunchKit download link is on its way to the email address you used at checkout.",
+    description:
+      "Your LaunchKit download link is on its way to the email address you used at checkout.",
     buttonLabel: "Back to LaunchKit",
   },
   cancel: {

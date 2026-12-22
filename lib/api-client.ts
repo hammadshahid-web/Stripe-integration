@@ -12,15 +12,9 @@ export class ApiError extends Error {
 
 type ApiClientOptions = RequestInit & { token?: string | null };
 
-export async function apiClient<T>(
-  path: string,
-  options: ApiClientOptions = {},
-): Promise<T> {
+export async function apiClient<T>(path: string, options: ApiClientOptions = {}): Promise<T> {
   const { token, ...init } = options;
-  const url = new URL(
-    path.replace(/^\//, ""),
-    `${env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/`,
-  );
+  const url = new URL(path.replace(/^\//, ""), `${env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/`);
   const headers = new Headers(init.headers);
   if (init.body !== undefined && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");

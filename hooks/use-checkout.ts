@@ -25,7 +25,11 @@ function getActiveCheckoutPlanId() {
 }
 
 export function useCheckout() {
-  const pendingPlanId = useSyncExternalStore(subscribeToCheckout, getActiveCheckoutPlanId, () => null);
+  const pendingPlanId = useSyncExternalStore(
+    subscribeToCheckout,
+    getActiveCheckoutPlanId,
+    () => null,
+  );
   const mutation = useMutation({
     mutationFn: (planId: PlanId) => createCheckoutSession(planId),
     onMutate: (planId) => setActiveCheckoutPlanId(planId),

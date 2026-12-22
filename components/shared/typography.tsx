@@ -7,8 +7,12 @@ type PolymorphicProps<T extends ElementType> = {
   className?: string;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "className">;
 
-const h1Styles = cva("text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl md:text-6xl");
-const h2Styles = cva("text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl md:text-5xl");
+const h1Styles = cva(
+  "text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl md:text-6xl",
+);
+const h2Styles = cva(
+  "text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl md:text-5xl",
+);
 const h3Styles = cva("text-balance text-2xl font-semibold tracking-[-0.03em] sm:text-3xl");
 const leadStyles = cva("text-pretty text-lg leading-8 text-muted-foreground md:text-xl");
 const paragraphStyles = cva("text-pretty leading-7");

@@ -10,8 +10,11 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { siteConfig } from "@/content/site";
+import { sellerCopy } from "@/content/seller";
+import { useSellerNavRole } from "@/hooks/use-seller";
 
 export function Navbar() {
+  const role = useSellerNavRole();
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <Container className="flex h-16 items-center justify-between gap-4">
@@ -57,6 +60,26 @@ export function Navbar() {
                 </Button>
               </Show>
               <Show when="signed-in">
+                {role === "BUYER" ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    nativeButton={false}
+                    render={<Link href={siteConfig.authNav.seller.href} />}
+                  >
+                    {sellerCopy.navigation.becomeSeller}
+                  </Button>
+                ) : null}
+                {role === "SELLER" || role === "ADMIN" ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    nativeButton={false}
+                    render={<Link href={siteConfig.authNav.seller.href} />}
+                  >
+                    {sellerCopy.navigation.sellerDashboard}
+                  </Button>
+                ) : null}
                 <Button
                   variant="ghost"
                   size="sm"

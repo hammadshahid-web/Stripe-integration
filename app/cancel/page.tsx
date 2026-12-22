@@ -18,7 +18,15 @@ export default function CancelPage() {
       <Container className="flex flex-col items-center text-center">
         <H1>{checkoutCopy.cancel.title}</H1>
         <P className="mt-4 max-w-lg text-muted-foreground">{checkoutCopy.cancel.description}</P>
-        <Button className="mt-8" variant="outline" nativeButton={false} render={<Link href="/#pricing" />}><ArrowLeft aria-hidden="true" />{checkoutCopy.cancel.buttonLabel}</Button>
+        <Button
+          className="mt-8"
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/#pricing" />}
+        >
+          <ArrowLeft aria-hidden="true" />
+          {checkoutCopy.cancel.buttonLabel}
+        </Button>
       </Container>
     </main>
   );

@@ -8,7 +8,9 @@ export default function NotFound() {
     <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <H1>{pageCopy.notFoundTitle}</H1>
       <Muted className="mt-4">{pageCopy.notFoundDescription}</Muted>
-      <Button className="mt-8" nativeButton={false} render={<Link href="/" />}>{pageCopy.backHome}</Button>
+      <Button className="mt-8" nativeButton={false} render={<Link href="/" />}>
+        {pageCopy.backHome}
+      </Button>
     </main>
   );
 }

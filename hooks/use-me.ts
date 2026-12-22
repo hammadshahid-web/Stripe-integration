@@ -22,8 +22,7 @@ export function useMe() {
     queryKey: meQueryKeys.me(),
     queryFn: async () => {
       const token = await getToken();
-      if (!token)
-        throw new ApiError(siteConfig.dashboard.notSignedInError, 401);
+      if (!token) throw new ApiError(siteConfig.dashboard.notSignedInError, 401);
       return getMe(token);
     },
     enabled: Boolean(isSignedIn),
