@@ -1,32 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { H1, P } from "@/components/shared/typography";
-import { checkoutCopy } from "@/content/cta";
+import { Button } from "@/components/ui/button";
+import { storefrontCopy } from "@/content/storefront";
 
 export const metadata: Metadata = {
-  title: checkoutCopy.cancel.title,
-  description: checkoutCopy.cancel.description,
+  title: storefrontCopy.cancel.title,
+  description: storefrontCopy.cancel.description,
   robots: { index: false, follow: false },
 };
-
-export default function CancelPage() {
+type Params = Promise<{ product?: string }>;
+export default async function CancelPage({ searchParams }: { searchParams: Params }) {
+  const { product } = await searchParams;
   return (
-    <main className="flex min-h-screen items-center py-20">
-      <Container className="flex flex-col items-center text-center">
-        <H1>{checkoutCopy.cancel.title}</H1>
-        <P className="mt-4 max-w-lg text-muted-foreground">{checkoutCopy.cancel.description}</P>
-        <Button
-          className="mt-8"
-          variant="outline"
-          nativeButton={false}
-          render={<Link href="/#pricing" />}
-        >
-          <ArrowLeft aria-hidden="true" />
-          {checkoutCopy.cancel.buttonLabel}
-        </Button>
+    <main className="flex min-h-[70vh] items-center py-16">
+      <Container className="max-w-xl text-center">
+        <H1 className="text-3xl">{storefrontCopy.cancel.title}</H1>
+        <P className="mt-4 text-muted-foreground">{storefrontCopy.cancel.description}</P>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          {product ? (
+            <Button
+              nativeButton={false}
+              render={<Link href={`/products/${encodeURIComponent(product)}`} />}
+            >
+              {storefrontCopy.cancel.product}
+            </Button>
+          ) : null}
+          <Button variant="outline" nativeButton={false} render={<Link href="/products" />}>
+            {storefrontCopy.cancel.catalog}
+          </Button>
+        </div>
       </Container>
     </main>
   );

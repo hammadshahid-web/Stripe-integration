@@ -1,9 +1,13 @@
 import { apiClient } from "@/lib/api-client";
 import type { CheckoutResponse } from "@/types";
 
-export function createCheckoutSession(planId: string): Promise<CheckoutResponse> {
-  return apiClient<CheckoutResponse>("/stripe/checkout", {
+export function createCheckoutSession(
+  productId: string,
+  token?: string | null,
+): Promise<CheckoutResponse> {
+  return apiClient<CheckoutResponse>("/checkout", {
     method: "POST",
-    body: JSON.stringify({ planId }),
+    token,
+    body: JSON.stringify({ productId }),
   });
 }

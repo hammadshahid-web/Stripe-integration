@@ -2,46 +2,42 @@ import type { Feature } from "@/types";
 import { Blocks, CreditCard, Fingerprint, PanelsTopLeft, Rocket, Waypoints } from "lucide-react";
 
 export const featureSection = {
-  eyebrow: "Everything connected",
-  title: "The hard parts, already thought through.",
-  description: "A cohesive foundation for the work every SaaS needs before the fun begins.",
+  eyebrow: "Made for creators and buyers",
+  title: "A better way to find and sell digital products.",
+  description:
+    "Discover useful starter kits, pay securely, and get your files as soon as your order is ready.",
 };
 
 export const features: Feature[] = [
   {
     icon: PanelsTopLeft,
-    title: "Modern app architecture",
-    description:
-      "Build on Next.js App Router with a clear, maintainable structure that grows with your product.",
+    title: "Curated developer products",
+    description: "Browse starter kits and digital resources from independent sellers.",
   },
   {
     icon: CreditCard,
-    title: "Stripe-ready billing",
-    description:
-      "Start from a checkout flow designed for plans, subscriptions, and a clean customer journey.",
+    title: "Secure Stripe checkout",
+    description: "Pay through Stripe Checkout and receive a private download link after payment.",
   },
   {
     icon: Blocks,
-    title: "Polished UI foundations",
-    description:
-      "Compose consistent screens with accessible shadcn/ui components and flexible design tokens.",
+    title: "Simple buyer library",
+    description: "Find completed purchases again and request a fresh download link when needed.",
   },
   {
     icon: Waypoints,
-    title: "Type-safe API layer",
-    description:
-      "Keep requests predictable with typed service functions, validated environment, and useful errors.",
+    title: "Seller product tools",
+    description: "Upload product files and cover images, then submit listings for review.",
   },
   {
     icon: Fingerprint,
-    title: "Auth and roles",
-    description:
-      "Give your application a practical starting point for protected routes, users, and permissions.",
+    title: "Clear seller reporting",
+    description: "Track orders, fees, refunds, and net sales from a private seller dashboard.",
   },
   {
     icon: Rocket,
-    title: "Ready for deployment",
+    title: "Trust and review",
     description:
-      "Ship with environment templates and deployment-minded defaults across the frontend and backend.",
+      "Listings are reviewed, and order issues can be escalated for marketplace support.",
   },
 ];
