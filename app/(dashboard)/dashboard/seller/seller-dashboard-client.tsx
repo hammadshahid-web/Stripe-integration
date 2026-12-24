@@ -262,13 +262,29 @@ export function SellerDashboardClient() {
         ) : null}
         {!me.isLoading && !me.isError && me.data?.role === "SELLER" ? (
           <Button nativeButton={false} render={<Link href={ROUTES.products} />}>
-            Manage products
+            {sellerCopy.page.manageProducts}
           </Button>
         ) : null}
         {!me.isLoading && !me.isError && me.data?.role === "ADMIN" ? (
           <Button nativeButton={false} render={<Link href={ROUTES.adminProducts} />}>
-            Review products
+            {sellerCopy.page.reviewProducts}
           </Button>
+        ) : null}
+        {!me.isLoading && !me.isError ? (
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            {sellerCopy.page.legalLead}{" "}
+            <Link className="underline underline-offset-4" href="/terms">
+              {sellerCopy.page.termsLink}
+            </Link>
+            {" · "}
+            <Link className="underline underline-offset-4" href="/privacy">
+              {sellerCopy.page.privacyLink}
+            </Link>
+            {" · "}
+            <Link className="underline underline-offset-4" href="/seller-agreement">
+              {sellerCopy.page.agreementLink}
+            </Link>
+          </p>
         ) : null}
       </Container>
     </main>

@@ -11,13 +11,13 @@ export interface SiteLinkGroup {
 
 export const siteConfig = {
   name: "LaunchKit",
-  tagline: "Ship your next SaaS with confidence.",
+  tagline: "Developer starter kits and digital tools from independent builders.",
   navLinks: [
-    { label: "Features", href: "#features" },
-    { label: "Pricing", href: "#pricing" },
+    { label: "Browse products", href: "/products" },
+    { label: "How it works", href: "#how-it-works" },
     { label: "FAQ", href: "#faq" },
   ] satisfies SiteLink[],
-  navCta: { label: "Get LaunchKit", href: "#pricing" },
+  navCta: { label: "Browse products", href: "/products" },
   authNav: {
     signIn: { label: "Sign in", href: "/sign-in" },
     signUp: { label: "Get started", href: "/sign-up" },
@@ -43,10 +43,13 @@ export const siteConfig = {
     {
       title: "Explore",
       links: [
-        { label: "Features", href: "#features" },
-        { label: "How it works", href: "#how-it-works" },
-        { label: "Pricing", href: "#pricing" },
+        { label: "Browse products", href: "/products" },
+        { label: "Become a seller", href: "/dashboard/seller" },
         { label: "FAQ", href: "#faq" },
+        { label: "Terms", href: "/terms" },
+        { label: "Privacy", href: "/privacy" },
+        { label: "Refund policy", href: "/refund-policy" },
+        { label: "Seller agreement", href: "/seller-agreement" },
       ],
     },
     {
@@ -65,11 +68,9 @@ export const siteConfig = {
   },
   copyright: "All rights reserved.",
   seo: {
-    title: "LaunchKit - The SaaS starter kit built to ship",
-    description:
-      "Launch a production-ready SaaS with Next.js, NestJS, authentication, Stripe billing, a polished dashboard, and deployment configs.",
-    openGraphTitle: "LaunchKit - Ship your next SaaS",
-    openGraphDescription:
-      "A production-ready Next.js and NestJS starter kit with auth, billing, dashboard UI, and deployment configs.",
+    title: "LaunchKit - Developer starter kits and digital tools",
+    description: "Buy and sell developer starter kits and digital tools from independent builders.",
+    openGraphTitle: "LaunchKit - Buy and sell developer products",
+    openGraphDescription: "A marketplace for useful developer starter kits and digital products.",
   },
 } as const;

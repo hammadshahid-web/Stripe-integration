@@ -2,11 +2,13 @@ import { env } from "@/lib/env";
 
 export class ApiError extends Error {
   readonly status: number;
+  readonly code?: string;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -46,11 +48,18 @@ export async function apiClient<T>(path: string, options: ApiClientOptions = {})
       typeof body === "object" && body !== null && "message" in body
         ? (body as { message?: unknown }).message
         : undefined;
+    const bodyCode =
+      typeof body === "object" &&
+      body !== null &&
+      "code" in body &&
+      typeof (body as { code?: unknown }).code === "string"
+        ? (body as { code: string }).code
+        : undefined;
     const message =
       typeof bodyMessage === "string"
         ? bodyMessage
         : `Request failed with status ${response.status}.`;
-    throw new ApiError(message, response.status);
+    throw new ApiError(message, response.status, bodyCode);
   }
 
   if (body === undefined) {

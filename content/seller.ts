@@ -21,6 +21,13 @@ export const sellerCopy = {
     errorTitle: "We couldn’t load your seller profile",
     errorDescription: "Check your connection and try again.",
     retry: "Try again",
+    manageProducts: "Manage products",
+    reviewProducts: "Review products",
+    legalLead:
+      "By continuing as a seller, you agree to the marketplace terms and seller agreement. Read the privacy notice to learn how account and payout details are handled.",
+    termsLink: "Terms",
+    privacyLink: "Privacy",
+    agreementLink: "Seller agreement",
     empty: "No seller profile is available yet.",
     profileTitle: "Your seller profile",
     statusLabel: "Onboarding status",

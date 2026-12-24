@@ -1,23 +1,23 @@
 export const finalCta = {
-  eyebrow: "Your next project starts here",
-  title: "Start with the foundation. Make it yours.",
-  description: "Get LaunchKit and put your best hours into the product only you can build.",
-  buttonLabel: "Explore the plans",
-  buttonHref: "#pricing",
+  eyebrow: "Build and share",
+  title: "Find your next starting point.",
+  description:
+    "Browse the marketplace or create a seller account to publish a useful digital product.",
+  buttonLabel: "Browse products",
+  buttonHref: "/products",
 };
 
 export const checkoutCopy = {
   errorToast: "Something went wrong. Please try again.",
   success: {
     title: "Payment successful",
-    description:
-      "Your LaunchKit download link is on its way to the email address you used at checkout.",
-    buttonLabel: "Back to LaunchKit",
+    description: "Your download link is on its way to the email address you used at checkout.",
+    buttonLabel: "Browse products",
   },
   cancel: {
     title: "Checkout cancelled",
     description: "No worries. Your checkout was cancelled and you have not been charged.",
-    buttonLabel: "Back to plans",
+    buttonLabel: "Back to the catalog",
   },
 };
 

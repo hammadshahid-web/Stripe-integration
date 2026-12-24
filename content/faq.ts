@@ -1,40 +1,40 @@
 import type { Faq } from "@/types";
 
 export const faqSection = {
-  eyebrow: "Good to know",
-  title: "A few things you might be wondering.",
-  description: "The details before you choose your plan.",
+  eyebrow: "Marketplace help",
+  title: "Good to know before you buy or sell.",
+  description: "How product listings, checkout, refunds, and digital delivery work.",
 };
 
 export const faqs: Faq[] = [
   {
-    question: "How do I receive LaunchKit?",
+    question: "How do I receive a product?",
     answer:
-      "After checkout, we send a download link to the email address used for your purchase. Your files are digital, so there is nothing to wait for in the post.",
+      "After a successful Stripe payment, we email a secure, time-limited download link to the address used at checkout. The purchases dashboard can request a fresh link.",
   },
   {
-    question: "What if it is not the right fit?",
+    question: "How do refunds work?",
     answer:
-      "You can request a refund within 14 days of purchase. Contact support with your order email and we will help you through the process.",
+      "Contact support with the order details. Refund requests are reviewed under the product listing and applicable law. A full refund revokes download access; a dispute can also pause access while it is reviewed.",
   },
   {
-    question: "What does the license let me do?",
+    question: "What license comes with a product?",
     answer:
-      "The Basic license covers one personal project. Pro covers one commercial project, and Bundle lets you use LaunchKit across multiple commercial projects. You may not resell or redistribute the starter kit itself.",
+      "Each seller sets the product license and usage rights in the listing. Review those terms before buying; a purchase does not transfer ownership of the seller's intellectual property.",
   },
   {
-    question: "Are updates included?",
+    question: "How can I sell a product?",
     answer:
-      "Yes. Your purchase includes lifetime updates to the kit. Updates are delivered digitally as they are released.",
+      "Create a seller profile, complete Stripe Connect onboarding, upload the product and cover, and submit the listing for review. Approved listings appear in the public catalog.",
   },
   {
-    question: "What support is included?",
+    question: "How are seller fees and payouts handled?",
     answer:
-      "Every plan includes product documentation. Pro and Bundle include priority email support for setup and product questions.",
+      "The marketplace calculates a platform fee for each sale and routes the seller amount through Stripe Connect. Sellers manage payout details in their Stripe Express dashboard.",
   },
   {
-    question: "What is the tech stack?",
+    question: "How is checkout secured?",
     answer:
-      "LaunchKit pairs Next.js App Router, React, TypeScript, Tailwind CSS, and shadcn/ui in the frontend with a NestJS backend. The kit includes a Stripe checkout integration foundation.",
+      "Payments use Stripe-hosted Checkout. The marketplace confirms paid orders from signed Stripe webhooks before it creates and emails download access.",
   },
 ];

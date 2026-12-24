@@ -20,23 +20,23 @@ export interface HeroContent {
 }
 
 export const heroContent: HeroContent = {
-  eyebrow: "The SaaS starter kit built to ship",
-  title: "Your next big idea, already in motion.",
+  eyebrow: "A marketplace for practical developer products",
+  title: "Buy and sell developer starter kits.",
   description:
-    "Skip the setup spiral. LaunchKit gives you a production-ready Next.js and NestJS foundation with auth, Stripe billing, and a dashboard that is ready for your product.",
-  primaryCtaLabel: "Choose your plan",
-  primaryCtaHref: "#pricing",
-  secondaryCtaLabel: "Explore the toolkit",
-  secondaryCtaHref: "#features",
-  trustPoints: ["Instant digital delivery", "Lifetime updates", "14-day refund window"],
+    "Find useful starter kits and digital tools from independent developers, or publish your own product and sell it through secure Stripe checkout.",
+  primaryCtaLabel: "Browse products",
+  primaryCtaHref: "/products",
+  secondaryCtaLabel: "Start selling",
+  secondaryCtaHref: "/dashboard/seller",
+  trustPoints: ["Secure Stripe checkout", "Instant digital delivery", "Independent sellers"],
   preview: {
-    filename: "app/dashboard/page.tsx",
-    status: "Preview workspace",
-    title: "Welcome back",
-    subtitle: "Your workspace is ready to grow.",
-    metricLabel: "Sample monthly revenue",
-    metricValue: "$12,840",
-    accessibilityDescription: "A preview of the LaunchKit dashboard and code workspace.",
+    filename: "marketplace/products",
+    status: "Published",
+    title: "Developer starter kits",
+    subtitle: "Tools made by independent builders.",
+    metricLabel: "Marketplace",
+    metricValue: "Build. Share. Sell.",
+    accessibilityDescription: "A preview of the developer product marketplace.",
     codeLines: [
       "import { Dashboard } from '@/components'",
       "",

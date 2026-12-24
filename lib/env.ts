@@ -3,6 +3,7 @@ import { z } from "zod";
 const envSchema = z.object({
   NEXT_PUBLIC_API_URL: z.string().url("must be a valid URL"),
   NEXT_PUBLIC_SITE_URL: z.string().url("must be a valid URL"),
+  NEXT_PUBLIC_ASSETS_BASE_URL: z.string().url().optional(),
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().trim().min(1),
   NEXT_PUBLIC_CLERK_SIGN_IN_URL: z.string().trim().min(1).default("/sign-in"),
   NEXT_PUBLIC_CLERK_SIGN_UP_URL: z.string().trim().min(1).default("/sign-up"),
@@ -13,6 +14,7 @@ const envSchema = z.object({
 const parsedEnv = envSchema.safeParse({
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_ASSETS_BASE_URL: process.env.NEXT_PUBLIC_ASSETS_BASE_URL || undefined,
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   NEXT_PUBLIC_CLERK_SIGN_IN_URL: process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL,
   NEXT_PUBLIC_CLERK_SIGN_UP_URL: process.env.NEXT_PUBLIC_CLERK_SIGN_UP_URL,
