@@ -11,6 +11,7 @@ import { storefrontCopy } from "@/content/storefront";
 import { formatCents } from "@/lib/money";
 import { env } from "@/lib/env";
 import { getCatalogProductServer } from "@/services/catalog.service";
+import { ReportProductButton } from "@/components/storefront/report-product-button";
 
 type ProductParams = Promise<{ slug: string }>;
 async function productFor(slug: string) {
@@ -78,6 +79,7 @@ async function ProductContent({ params }: { params: ProductParams }) {
                 src={product.coverUrl}
                 alt={`${product.title} cover`}
                 fill
+                unoptimized
                 priority
                 sizes="(max-width: 1024px) 100vw, 66vw"
                 className="object-cover"
@@ -129,6 +131,7 @@ async function ProductContent({ params }: { params: ProductParams }) {
             {formatCents(product.priceInCents, product.currency.toUpperCase())}
           </p>
           <BuyButton className="mt-5" productId={product.id} label={storefrontCopy.product.buy} />
+          <ReportProductButton productId={product.id} />
           <p className="mt-4 text-sm text-muted-foreground">{storefrontCopy.product.included[0]}</p>
         </aside>
         <script

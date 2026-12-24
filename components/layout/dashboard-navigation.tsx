@@ -10,6 +10,7 @@ export function DashboardNavigation() {
   const copy = ordersCopy.navigation;
   const links = [
     { href: ROUTES.dashboard, label: copy.overview },
+    { href: ROUTES.account, label: copy.account },
     ...(user?.role === "BUYER" ? [{ href: ROUTES.purchases, label: copy.purchases }] : []),
     ...(user?.role === "SELLER"
       ? [
@@ -22,6 +23,8 @@ export function DashboardNavigation() {
       ? [
           { href: ROUTES.adminProducts, label: copy.productReview },
           { href: ROUTES.adminOrders, label: copy.adminOrders },
+          { href: ROUTES.adminReports, label: copy.reports },
+          { href: ROUTES.adminSellers, label: copy.sellers },
         ]
       : []),
   ];
