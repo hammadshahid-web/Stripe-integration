@@ -8,6 +8,9 @@ export const ordersCopy = {
     sellerAccount: "Seller account",
     productReview: "Product review",
     adminOrders: "Orders",
+    account: "Account and privacy",
+    reports: "Product reports",
+    sellers: "Sellers",
   },
   purchases: {
     title: "Your purchases",

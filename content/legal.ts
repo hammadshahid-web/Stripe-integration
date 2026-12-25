@@ -45,7 +45,7 @@ export const legalPages: Record<
       {
         heading: "Information we use",
         paragraphs: [
-          "The marketplace uses account details, product listings, purchase records, support communications, and technical information needed to operate and secure the service.",
+          "The marketplace stores account details, seller profiles, product listings, purchase and refund records, abuse reports, audit records, and technical information needed to operate and secure the service. We use Clerk for sign-in, Stripe for payments and connected seller accounts, SeaweedFS-compatible object storage for product files, and an email provider for transactional messages.",
           "Payment card details are handled by Stripe. Clerk provides identity and session services. The email provider delivers purchase and account messages.",
         ],
       },
@@ -60,7 +60,7 @@ export const legalPages: Record<
         heading: "Sharing and choices",
         paragraphs: [
           "Information may be shared with Stripe, Clerk, the email provider, storage infrastructure, and service providers that help operate the marketplace. Sellers receive limited order information needed to fulfill purchases.",
-          "Before launch, add the applicable retention periods, rights request process, contact details, and jurisdiction-specific disclosures.",
+          "You can request a JSON export or account deletion from Dashboard → Account. Deletion is delayed while a payout is pending or a dispute is open. Financial order records are retained where required, with buyer identity fields anonymized; published seller listings are archived. This application does not currently use analytics or non-essential tracking cookies. It stores your theme preference in your browser. Add a consent choice before enabling analytics or other non-essential tracking.",
         ],
       },
     ],

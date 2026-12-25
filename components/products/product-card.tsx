@@ -18,6 +18,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
               src={product.coverUrl}
               alt=""
               fill
+              unoptimized
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover"
             />

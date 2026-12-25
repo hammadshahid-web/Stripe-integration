@@ -14,4 +14,7 @@ export const ROUTES = {
   purchases: "/dashboard/purchases",
   sellerSales: "/dashboard/seller/sales",
   adminOrders: "/dashboard/admin/orders",
+  account: "/dashboard/account",
+  adminReports: "/dashboard/admin/reports",
+  adminSellers: "/dashboard/admin/sellers",
 } as const;
